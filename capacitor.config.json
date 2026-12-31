@@ -1,0 +1,11 @@
+{
+  "appId": "id.simprima.app",
+  "appName": "SIMPRIMA",
+  "webDir": "www",
+  "server": {
+    "androidScheme": "https"
+  },
+  "android": {
+    "allowMixedContent": false
+  }
+}
