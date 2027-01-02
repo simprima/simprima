@@ -45,8 +45,10 @@
     }
   </style>
   <!--GAS_BOOT_JSON-->
+  <link rel="icon" type="image/svg+xml" href="./icon.svg" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
   <link rel="manifest" href="./manifest.json" />
-  <meta name="theme-color" content="#0f766e" />
+  <meta name="theme-color" content="#059669" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
@@ -117,6 +119,14 @@
       </div>
 
       <div id="login-form" class="p-5 sm:p-7 space-y-4">
+        <div id="login-pkm-code-wrap">
+          <label class="block text-xs font-semibold text-slate-600 uppercase tracking-wider mb-1.5">Kode Puskesmas <span class="font-normal text-slate-400 normal-case">(Protected Mode)</span></label>
+          <div class="relative">
+            <i class="fa-solid fa-building-shield text-emerald-600 text-sm absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+            <input id="login-pkm-code" type="text" placeholder="Contoh: PKM-001 (opsional)" autocomplete="off"
+              class="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-300 focus:border-emerald-600 focus:ring-2 focus:ring-emerald-500/20 outline-none text-sm uppercase tracking-wide transition" />
+          </div>
+        </div>
         <div>
           <label class="block text-xs font-semibold text-slate-600 uppercase tracking-wider mb-1.5">Username / NIP</label>
           <div class="relative">

@@ -1,9 +1,11 @@
-// Service Worker SIMPRIMA v1.0.0
-const CACHE_NAME = 'simprima-shell-v1.0.0';
+// Service Worker SIMPRIMA v2.0.0 (DentaCare-style PWA Shell)
+const CACHE_NAME = 'simprima-shell-v2.0.1';
 const STATIC_ASSETS = [
   './manifest.json',
+  './icon.svg',
   './icon-192.png',
   './icon-512.png',
+  './icon-512-maskable.png',
   './config.js',
   './gas-bridge.js'
 ];
@@ -27,12 +29,16 @@ self.addEventListener('fetch', (event) => {
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
 
-  // Selalu network-only untuk endpoint Google Apps Script & Google Drive
-  if (url.hostname.includes('script.google.com') || url.hostname.includes('script.googleusercontent.com') || url.hostname.includes('drive.google.com')) {
+  // Network-only untuk endpoint Google Apps Script & Google Drive
+  if (
+    url.hostname.includes('script.google.com') ||
+    url.hostname.includes('script.googleusercontent.com') ||
+    url.hostname.includes('drive.google.com')
+  ) {
     return;
   }
 
-  // Network-first untuk HTML agar pembaruan UI selalu terbaru
+  // Network-first untuk HTML agar UI selalu mutakhir
   if (req.mode === 'navigate' || url.pathname.endsWith('.html')) {
     event.respondWith(
       fetch(req).catch(() => caches.match('./index.html'))
@@ -40,7 +46,6 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // Cache-first untuk aset statis cangkang PWA
   event.respondWith(
     caches.match(req).then((cached) => cached || fetch(req))
   );
