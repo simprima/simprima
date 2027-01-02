@@ -3,5 +3,5 @@ window.SIMPRIMA_CONFIG = {
   APP_NAME: 'SIMPRIMA',
   VERSION: 'v1.0.0',
   // Tempel URL Web App deployment Google Apps Script (/exec) klien di sini:
-  API_URL: 'https://script.google.com/macros/s/AKfycbx8icMe97fHnpodl/exec'
+  API_URL: 'https://script.google.com/macros/s/AKfycbx8icMe97fHnpodl-_tgI7NpM_pVWcbvKHz4u3RifOar38mOXXcb_Qh_5DI0--Jz_E/exec'
 };
